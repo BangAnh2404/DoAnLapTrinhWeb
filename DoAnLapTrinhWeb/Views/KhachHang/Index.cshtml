@@ -1,0 +1,80 @@
+﻿@using DoAnLapTrinhWeb.Models
+@model List<SanPham>
+@{
+    ViewBag.Title = ViewBag.TieuDeDS ?? "Danh sách trang phục cưới";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<style>
+    .sp-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: 1px solid #f0e2e7;
+    }
+
+        .sp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.5rem 1rem rgba(123, 30, 59, 0.14) !important;
+            border-color: #d48ba2;
+        }
+
+    .sp-img {
+        height: 250px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .gia-thue {
+        color: #7b1e3b;
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <h4 class="mb-0 fw-bold" style="color:#7b1e3b;">@(ViewBag.TieuDeDS ?? "Trang phục cưới")</h4>
+    <span class="badge bg-secondary">@(Model != null ? Model.Count : 0) sản phẩm</span>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Không tìm thấy sản phẩm nào phù hợp. <a href="@Url.Action("Index", "KhachHang")">Xem tất cả</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var sp in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 sp-card shadow-sm">
+                    <a href="@Url.Action("Details", "KhachHang", new { id = sp.Id })">
+                        <img src="~/Content/Hinhanh/@sp.HinhAnh" alt="@sp.TenSanPham" class="card-img-top sp-img" />
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        @if (sp.NoiBat)
+                        {
+                            <span class="badge bg-danger mb-1 align-self-start">Nổi bật</span>
+                        }
+                        <h6 class="card-title fw-bold">
+                            <a href="@Url.Action("Details", "KhachHang", new { id = sp.Id })" class="text-dark text-decoration-none">
+                                @sp.TenSanPham
+                            </a>
+                        </h6>
+                        <p class="card-text small text-muted mb-2">@sp.MoTaNgan</p>
+                        <p class="small mb-1">Size: <strong>@sp.KichCo</strong> | Màu: @sp.MauSac</p>
+                        <p class="gia-thue mb-1">@sp.GiaThue.ToString("N0") đ / ngày</p>
+                        <p class="small text-muted mb-3">Cọc: @sp.TienCoc.ToString("N0") đ | Còn: @sp.SoLuongTon</p>
+
+                        <div class="mt-auto d-flex justify-content-between">
+                            <a href="@Url.Action("Details", "KhachHang", new { id = sp.Id })" class="btn btn-sm btn-outline-dark">Chi tiết</a>
+                            <form action="@Url.Action("ThemNhanh", "KhachHang")" method="post" class="d-inline">
+    @Html.AntiForgeryToken()
+        <input type="hidden" name="ms" value="@sp.Id" /><button type="submit" class="btn btn-sm btn-danger">Chọn thuê</button></form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0d6af197b0b444aab9465a5394c1151e" Name="Diagram1">
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.ChiTietDonHang" Width="1.5" PointX="5.25" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.DonHang" Width="1.5" PointX="3" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.KhuyenMai" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.LoaiSanPham" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.NguoiDung" Width="1.5" PointX="0.75" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="ThueDoCuoiDBModel.SanPham" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_ChiTietDonHang_DonHangId" ManuallyRouted="false" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_ChiTietDonHang_SanPhamId" ManuallyRouted="false" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_DonHang_KhuyenMaiId" ManuallyRouted="false" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_DonHang_NguoiDungId" ManuallyRouted="false" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_LoaiSanPham_LoaiChaId" ManuallyRouted="false" />
+        <AssociationConnector Association="ThueDoCuoiDBModel.FK_SanPham_LoaiId" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

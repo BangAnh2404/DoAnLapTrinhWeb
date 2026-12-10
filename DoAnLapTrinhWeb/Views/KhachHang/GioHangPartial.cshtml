@@ -1,0 +1,17 @@
+﻿@* ~/Views/KhachHang/GioHangPartial.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model GioHang
+
+@if (Model == null || Model.lst == null || Model.lst.Count == 0)
+{
+    <p class="text-muted small mb-2">Giỏ thuê đang trống.</p>
+    <a href="@Url.Action("Index", "KhachHang")" class="btn btn-sm btn-outline-danger w-100">Chọn trang phục</a>
+}
+else
+{
+    <p class="small mb-1">Số lượng: <strong>@Model.TongSLHang()</strong> món</p>
+    <p class="small mb-1">Thuê / ngày: <strong class="text-danger">@Model.TongTienThue1Ngay().ToString("N0") đ</strong></p>
+    <p class="small mb-2">Tiền cọc: <strong>@Model.TongCoc().ToString("N0") đ</strong></p>
+    <a href="@Url.Action("XemGioHang", "KhachHang")" class="btn btn-sm btn-danger w-100 mb-1">Xem giỏ thuê</a>
+    <a href="@Url.Action("DatHang", "KhachHang")" class="btn btn-sm btn-dark w-100">Đặt thuê ngay</a>
+}

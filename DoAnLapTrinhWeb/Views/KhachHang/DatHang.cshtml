@@ -1,0 +1,80 @@
+﻿@* ~/Views/KhachHang/DatHang.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model GioHang
+@{
+    ViewBag.Title = "Xác nhận đặt thuê";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+    var kh = ViewBag.KhachHang as NguoiDung ?? (Session["kh"] as NguoiDung);
+    var dsKM = ViewBag.DanhSachKhuyenMai as List<KhuyenMai> ?? new List<KhuyenMai>();
+}
+
+<h4 class="fw-bold mb-3" style="color:#7b1e3b;">Thông tin đặt thuê đồ cưới</h4>
+
+@if (ViewBag.Loi != null)
+{
+    <div class="alert alert-danger">@ViewBag.Loi</div>
+}
+
+<form action="@Url.Action("DongY", "KhachHang")" method="post" class="card card-body shadow-sm">
+    @Html.AntiForgeryToken()
+    <div class="row g-2">
+        <div class="mb-3 col-md-6">
+            <label>Họ tên người nhận</label>
+            <input type="text" name="txtTenNguoiNhan" value="@(kh != null ? kh.HoTen : "")" class="form-control" required />
+        </div>
+        <div class="mb-3 col-md-6">
+            <label>Số điện thoại</label>
+            <input type="text" name="txtSoDienThoai" value="@(kh != null ? kh.SoDienThoai : "")" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Địa chỉ nhận / trả đồ</label>
+        <input type="text" name="txtDiaChi" value="@(kh != null ? kh.DiaChi : "")" class="form-control" required />
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-6">
+            <label>Ngày nhận đồ</label>
+            <input type="date" name="txtNgayNhan" value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" class="form-control" required />
+        </div>
+        <div class="mb-3 col-md-6">
+            <label>Ngày trả đồ</label>
+            <input type="date" name="txtNgayTra" value="@DateTime.Today.AddDays(3).ToString("yyyy-MM-dd")" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-6">
+            <label>Hình thức thanh toán</label>
+            <select name="txtHinhThucThanhToan" class="form-control">
+                <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+                <option value="Thanh toán khi nhận đồ">Thanh toán khi nhận đồ</option>
+                <option value="Thanh toán tại cửa hàng">Thanh toán tại cửa hàng</option>
+            </select>
+        </div>
+        <div class="mb-3 col-md-6">
+            <label>Mã khuyến mãi</label>
+            <select name="ddlKhuyenMaiId" class="form-control">
+                <option value="">-- Không áp dụng --</option>
+                @foreach (var km in dsKM)
+                {
+                    <option value="@km.Id">@km.MaKhuyenMai - @km.TenChuongTrinh (Giảm @km.PhanTramGiam%)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Ghi chú</label>
+        <textarea name="txtGhiChu" rows="2" class="form-control" placeholder="Yêu cầu chỉnh size, giờ giao đồ..."></textarea>
+    </div>
+
+    <div class="bg-light p-3 rounded mb-3 small">
+        <div>Tổng số lượng: <strong>@Model.TongSLHang()</strong> món</div>
+        <div>Tiền thuê / ngày: <strong>@Model.TongTienThue1Ngay().ToString("N0") đ</strong> (sẽ nhân theo số ngày thuê khi xác nhận)</div>
+        <div>Tổng tiền cọc: <strong>@Model.TongCoc().ToString("N0") đ</strong></div>
+    </div>
+
+    <button type="submit" class="btn btn-danger btn-lg">Đồng ý đặt thuê</button>
+</form>

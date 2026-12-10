@@ -1,0 +1,105 @@
+﻿@* ~/Views/Admin/ThemSanPham.cshtml *@
+@model DoAnLapTrinhWeb.Models.SanPham
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h4 class="fw-bold mb-3">Thêm sản phẩm thuê</h4>
+
+@if (TempData["LoiSP"] != null) { <div class="alert alert-danger">@TempData["LoiSP"]</div> }
+<form action="@Url.Action("ThemSanPham", "Admin")" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div class="row g-2">
+        <div class="mb-3 col-md-6">
+            <label>Tên sản phẩm</label>
+            <input type="text" name="TenSanPham" class="form-control" required />
+        </div>
+        <div class="mb-3 col-md-6">
+            <label>Loại sản phẩm</label>
+            @Html.DropDownList("LoaiId", null, "-- Chọn loại --", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-4">
+            <label>Giá thuê / ngày (VNĐ)</label>
+            <input type="number" name="GiaThue" class="form-control" min="0" required />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Tiền cọc (VNĐ)</label>
+            <input type="number" name="TienCoc" class="form-control" min="0" value="0" required />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Số lượng tồn</label>
+            <input type="number" name="SoLuongTon" class="form-control" min="0" value="1" required />
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-4">
+            <label>Chất liệu</label>
+            <input type="text" name="ChatLieu" class="form-control" />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Màu sắc</label>
+            <input type="text" name="MauSac" class="form-control" />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Kích cỡ</label>
+            <input type="text" name="KichCo" class="form-control" placeholder="S, M, L" />
+        </div>
+    </div>
+
+    <!-- Radio đối tượng -->
+    <div class="mb-3">
+        <label class="d-block">Đối tượng</label>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" id="dtNu" value="Nữ" checked />
+            <label class="form-check-label" for="dtNu">Nữ</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" id="dtNam" value="Nam" />
+            <label class="form-check-label" for="dtNam">Nam</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" id="dtUnisex" value="Unisex" />
+            <label class="form-check-label" for="dtUnisex">Unisex</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Hình ảnh sản phẩm</label>
+        <input type="file" name="fileHinh" class="form-control-file" accept="image/*" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả ngắn</label>
+        <input type="text" name="MoTaNgan" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả chi tiết</label>
+        <textarea name="MoTaChiTiet" rows="3" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Thông tin bổ sung</label>
+        <textarea name="ThongTinBoSung" rows="2" class="form-control"></textarea>
+    </div>
+
+    <!-- Checkbox nổi bật & hiển thị -->
+    <div class="mb-3">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="chkNoiBat" id="chkNoiBat" value="true" />
+            <label class="form-check-label" for="chkNoiBat">Sản phẩm nổi bật</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="chkHienThi" id="chkHienThi" value="true" checked />
+            <label class="form-check-label" for="chkHienThi">Hiển thị trên web</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+    <a href="@Url.Action("QuanLySanPham", "Admin")" class="btn btn-secondary">Hủy</a>
+</form>

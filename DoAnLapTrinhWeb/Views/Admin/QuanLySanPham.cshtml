@@ -1,0 +1,56 @@
+﻿@* ~/Views/Admin/QuanLySanPham.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model List<SanPham>
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Quản lý sản phẩm</h4>
+    <a href="@Url.Action("ThemSanPham", "Admin")" class="btn btn-primary btn-sm">+ Thêm sản phẩm</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover small">
+        <thead class="table-dark">
+            <tr>
+                <th>Hình</th>
+                <th>Tên sản phẩm</th>
+                <th>Đối tượng</th>
+                <th>Giá thuê/ngày</th>
+                <th>Cọc</th>
+                <th>Tồn</th>
+                <th>Nổi bật / Hiển thị</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sp in Model)
+            {
+                <tr>
+                    <td><img src="~/Content/Hinhanh/@sp.HinhAnh" style="width:45px;height:60px;object-fit:cover;" /></td>
+                    <td class="fw-bold">@sp.TenSanPham</td>
+                    <td>@sp.DoiTuong</td>
+                    <td>@sp.GiaThue.ToString("N0") đ</td>
+                    <td>@sp.TienCoc.ToString("N0") đ</td>
+                    <td>@sp.SoLuongTon</td>
+                    <td>
+                        @if (sp.NoiBat)
+                        {<span class="badge bg-danger">Nổi bật</span>}
+                        @if (sp.HienThi)
+                        {<span class="badge bg-success">Hiển thị</span> }
+                        else
+                        { <span class="badge bg-secondary">Ẩn</span>}
+                    </td>
+                    <td>
+                        <a href="@Url.Action("SuaSanPham", "Admin", new { id = sp.Id })" class="btn btn-sm btn-warning">Sửa</a>
+                        <form action="@Url.Action("XoaSanPham", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+    @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@sp.Id" /><button type="submit" class="btn btn-sm btn-danger">Xóa</button></form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

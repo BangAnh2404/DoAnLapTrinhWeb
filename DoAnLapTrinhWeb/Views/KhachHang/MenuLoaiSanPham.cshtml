@@ -1,0 +1,33 @@
+﻿
+@model List<DoAnLapTrinhWeb.Models.LoaiSanPham>
+
+@if (Model != null && Model.Any())
+{
+    foreach (var cha in Model.Where(x => x.LoaiChaId == null && x.HienThi == true).OrderBy(x => x.ThuTu))
+    {
+        var dsCon = Model.Where(x => x.LoaiChaId == cha.Id && x.HienThi == true).OrderBy(x => x.ThuTu).ToList();
+        if (dsCon.Any())
+        {
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    @cha.TenLoai
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="@Url.Action("LocTheoLoai", "KhachHang", new { id = cha.Id })">Tất cả @cha.TenLoai</a>
+                    @foreach (var con in dsCon)
+                    {
+                        <a class="dropdown-item" href="@Url.Action("LocTheoLoai", "KhachHang", new { id = con.Id })">
+                            @con.TenLoai
+                        </a>
+                    }
+                </div>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item">
+                <a class="nav-link" href="@Url.Action("LocTheoLoai", "KhachHang", new { id = cha.Id })">@cha.TenLoai</a>
+            </li>
+        }
+    }
+}

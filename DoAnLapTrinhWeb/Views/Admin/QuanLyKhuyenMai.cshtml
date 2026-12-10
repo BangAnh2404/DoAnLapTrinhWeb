@@ -1,0 +1,103 @@
+﻿@* ~/Views/Admin/QuanLyKhuyenMai.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model List<KhuyenMai>
+@{
+    ViewBag.Title = "Quản lý khuyến mãi";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h4 class="fw-bold mb-3">Quản lý mã khuyến mãi</h4>
+
+@if (TempData["LoiKM"] != null) { <div class="alert alert-danger">@TempData["LoiKM"]</div> }
+
+<form action="@Url.Action("ThemKhuyenMai", "Admin")" method="post" class="card card-body bg-light mb-4">
+    @Html.AntiForgeryToken()
+    <h6 class="fw-bold">Thêm mã khuyến mãi</h6>
+    <div class="row g-2">
+        <div class="mb-3 col-md-2">
+            <input type="text" name="MaKhuyenMai" class="form-control form-control-sm" placeholder="Mã (VD: CUOI20)" required />
+        </div>
+        <div class="mb-3 col-md-3">
+            <input type="text" name="TenChuongTrinh" class="form-control form-control-sm" placeholder="Tên chương trình" required />
+        </div>
+        <div class="mb-3 col-md-2">
+            <input type="number" step="0.01" min="0.01" max="100" name="PhanTramGiam" class="form-control form-control-sm" placeholder="% Giảm" required />
+        </div>
+        <div class="mb-3 col-md-2">
+            <input type="number" name="GiamToiDa" value="500000" class="form-control form-control-sm" placeholder="Giảm tối đa" />
+        </div>
+        <div class="mb-3 col-md-3">
+            <input type="number" name="DonToiThieu" value="1000000" class="form-control form-control-sm" placeholder="Đơn tối thiểu" />
+        </div>
+    </div>
+    <div class="row g-2 align-items-end">
+        <div class="mb-3 col-md-3">
+            <label class="small mb-1">Ngày bắt đầu</label>
+            <input type="date" name="NgayBatDau" value="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control form-control-sm" required />
+        </div>
+        <div class="mb-3 col-md-3">
+            <label class="small mb-1">Ngày kết thúc</label>
+            <input type="date" name="NgayKetThuc" value="@DateTime.Today.AddMonths(3).ToString("yyyy-MM-dd")" class="form-control form-control-sm" required />
+        </div>
+        <div class="mb-3 col-md-2">
+            <label class="small mb-1">Lượt còn lại</label>
+            <input type="number" name="SoLuot" min="0" value="50" class="form-control form-control-sm" />
+        </div>
+        <div class="mb-3 col-md-2">
+            <div class="form-check mb-2">
+                <input type="checkbox" name="HoatDong" value="true" checked class="form-check-input" />
+                <label class="form-check-label small">Hoạt động</label>
+            </div>
+        </div>
+        <div class="mb-3 col-md-2">
+            <button type="submit" class="btn btn-sm btn-primary w-100">Thêm mã</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered small">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Chương trình</th>
+            <th>Giảm</th>
+            <th>Tối đa / Tối thiểu</th>
+            <th>Thời hạn</th>
+            <th>Trạng thái</th>
+            <th>Lượt còn lại</th><th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var km in Model)
+        {
+            <tr>
+                <td><strong>@km.MaKhuyenMai</strong></td>
+                <td>@km.TenChuongTrinh</td>
+                <td>@km.PhanTramGiam%</td>
+                <td>@km.GiamToiDa.ToString("N0") đ / @km.DonToiThieu.ToString("N0") đ</td>
+                <td>@km.NgayBatDau.ToString("dd/MM/yyyy") - @km.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                <td>@(km.HoatDong ? "Đang bật" : "Tắt")</td><td>@km.SoLuot</td>
+                <td>
+                    <details class="mb-2"><summary class="btn btn-sm btn-warning">Sửa</summary>
+                    <form action="@Url.Action("SuaKhuyenMai", "Admin")" method="post" class="border rounded p-2 mt-2">
+    @Html.AntiForgeryToken()
+                        <input type="hidden" name="Id" value="@km.Id" />
+                        <label>Mã</label><input name="MaKhuyenMai" value="@km.MaKhuyenMai" maxlength="30" required class="form-control form-control-sm" />
+                        <label>Tên chương trình</label><input name="TenChuongTrinh" value="@km.TenChuongTrinh" maxlength="150" required class="form-control form-control-sm" />
+                        <label>% Giảm</label><input name="PhanTramGiam" type="number" step="0.01" min="0.01" max="100" value="@km.PhanTramGiam.ToString(System.Globalization.CultureInfo.InvariantCulture)" required class="form-control form-control-sm" />
+                        <label>Giảm tối đa</label><input name="GiamToiDa" type="number" min="0" value="@km.GiamToiDa.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" step="0.01" required class="form-control form-control-sm" />
+                        <label>Đơn tối thiểu</label><input name="DonToiThieu" type="number" min="0" value="@km.DonToiThieu.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" step="0.01" required class="form-control form-control-sm" />
+                        <label>Ngày bắt đầu</label><input name="NgayBatDau" type="date" value="@km.NgayBatDau.ToString("yyyy-MM-dd")" required class="form-control form-control-sm" />
+                        <label>Ngày kết thúc</label><input name="NgayKetThuc" type="date" value="@km.NgayKetThuc.ToString("yyyy-MM-dd")" required class="form-control form-control-sm" />
+                        <label>Lượt còn lại</label><input name="SoLuot" type="number" min="0" value="@km.SoLuot" required class="form-control form-control-sm" />
+                        <label><input type="checkbox" name="HoatDong" value="true" @(km.HoatDong ? "checked" : "") /> Hoạt động</label>
+                        <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                    </form></details>
+                    <form action="@Url.Action("XoaKhuyenMai", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+    @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@km.Id" /><button type="submit" class="btn btn-sm btn-danger">Xóa</button></form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

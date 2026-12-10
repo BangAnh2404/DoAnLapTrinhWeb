@@ -1,0 +1,19 @@
+﻿@* ~/Views/KhachHang/SidebarLoaiSanPham.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model List<LoaiSanPham>
+
+@foreach (var cha in Model.Where(x => x.LoaiChaId == null && x.HienThi))
+{
+    var dsCon = Model.Where(x => x.LoaiChaId == cha.Id && x.HienThi).OrderBy(x => x.ThuTu).ToList();
+    <a href="@Url.Action("LocTheoLoai", "KhachHang", new { id = cha.Id })"
+       class="list-group-item list-group-item-action fw-bold text-dark">
+        @cha.TenLoai
+    </a>
+    foreach (var con in dsCon)
+    {
+        <a href="@Url.Action("LocTheoLoai", "KhachHang", new { id = con.Id })"
+           class="list-group-item list-group-item-action ps-4 small text-secondary">
+            &bull; @con.TenLoai
+        </a>
+    }
+}

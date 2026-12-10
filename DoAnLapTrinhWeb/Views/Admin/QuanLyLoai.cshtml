@@ -1,0 +1,82 @@
+﻿@* ~/Views/Admin/QuanLyLoai.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model List<LoaiSanPham>
+@{
+    ViewBag.Title = "Quản lý loại sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h4 class="fw-bold mb-3">Quản lý loại sản phẩm</h4>
+
+@if (TempData["LoiLoai"] != null)
+{
+    <div class="alert alert-danger">@TempData["LoiLoai"]</div>
+}
+
+<!-- Form thêm loại -->
+<form action="@Url.Action("ThemLoai", "Admin")" method="post" class="card card-body bg-light mb-4">
+    @Html.AntiForgeryToken()
+    <h6 class="fw-bold">Thêm loại sản phẩm mới</h6>
+    <div class="row g-2">
+        <div class="mb-3 col-md-4">
+            <input type="text" name="TenLoai" class="form-control form-control-sm" placeholder="Tên loại" required />
+        </div>
+        <div class="mb-3 col-md-4">
+            @Html.DropDownList("LoaiChaId", ViewBag.LoaiChaList as SelectList, "-- Loại gốc (Cấp 1) --", new { @class = "form-control form-control-sm" })
+        </div>
+        <div class="mb-3 col-md-2">
+            <input type="number" name="ThuTu" value="1" class="form-control form-control-sm" placeholder="Thứ tự" />
+        </div>
+        <div class="mb-3 col-md-2">
+            <button type="submit" class="btn btn-sm btn-primary w-100">Thêm</button>
+        </div>
+    </div>
+    <div class="mb-2"><label>Mô tả</label><input name="MoTa" maxlength="500" class="form-control form-control-sm" /></div>
+    <label><input type="checkbox" name="HienThi" value="true" checked /> Hiển thị</label>
+</form>
+
+<!-- Danh sách loại -->
+<table class="table table-bordered small">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên loại</th>
+            <th>Loại cha ID</th>
+            <th>Thứ tự</th>
+            <th>Hiển thị</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.Id</td>
+                <td>@l.TenLoai</td>
+                <td>@(l.LoaiChaId.HasValue ? l.LoaiChaId.Value.ToString() : "Gốc")</td>
+                <td>@l.ThuTu</td>
+                <td>@(l.HienThi ? "Có" : "Ẩn")</td>
+                <td>
+                    <details class="mb-2"><summary class="btn btn-sm btn-warning">Sửa</summary>
+                    <form action="@Url.Action("SuaLoai", "Admin")" method="post" class="border rounded p-2 mt-2">
+    @Html.AntiForgeryToken()
+                        <input type="hidden" name="Id" value="@l.Id" />
+                        <label>Tên loại</label><input name="TenLoai" value="@l.TenLoai" maxlength="100" required class="form-control form-control-sm" />
+                        <label>Loại cha</label><select name="LoaiChaId" class="form-select form-select-sm">
+                            <option value="">Loại gốc</option>
+                            @foreach (var cha in Model.Where(x => x.LoaiChaId == null && x.Id != l.Id))
+                            { <option value="@cha.Id" @(l.LoaiChaId == cha.Id ? "selected" : "")>@cha.TenLoai</option> }
+                        </select>
+                        <label>Mô tả</label><textarea name="MoTa" maxlength="500" class="form-control form-control-sm">@l.MoTa</textarea>
+                        <label>Thứ tự</label><input type="number" name="ThuTu" value="@l.ThuTu" min="0" class="form-control form-control-sm" />
+                        <label><input type="checkbox" name="HienThi" value="true" @(l.HienThi ? "checked" : "") /> Hiển thị</label>
+                        <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                    </form></details>
+                    <form action="@Url.Action("XoaLoai", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa?');">
+    @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@l.Id" /><button type="submit" class="btn btn-sm btn-danger">Xóa</button></form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

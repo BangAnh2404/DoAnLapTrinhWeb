@@ -1,0 +1,106 @@
+﻿@* ~/Views/Admin/SuaSanPham.cshtml *@
+@model DoAnLapTrinhWeb.Models.SanPham
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h4 class="fw-bold mb-3">Sửa sản phẩm: @Model.TenSanPham</h4>
+
+@if (TempData["LoiSP"] != null) { <div class="alert alert-danger">@TempData["LoiSP"]</div> }
+<form action="@Url.Action("SuaSanPham", "Admin")" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-6">
+            <label>Tên sản phẩm</label>
+            <input type="text" name="TenSanPham" value="@Model.TenSanPham" class="form-control" required />
+        </div>
+        <div class="mb-3 col-md-6">
+            <label>Loại sản phẩm</label>
+            @Html.DropDownList("LoaiId", null, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-4">
+            <label>Giá thuê / ngày</label>
+            <input type="number" name="GiaThue" value="@Model.GiaThue.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" step="0.01" class="form-control" min="0" required />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Tiền cọc</label>
+            <input type="number" name="TienCoc" value="@Model.TienCoc.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" step="0.01" class="form-control" min="0" required />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Số lượng tồn</label>
+            <input type="number" name="SoLuongTon" value="@Model.SoLuongTon" class="form-control" min="0" required />
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <div class="mb-3 col-md-4">
+            <label>Chất liệu</label>
+            <input type="text" name="ChatLieu" value="@Model.ChatLieu" class="form-control" />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Màu sắc</label>
+            <input type="text" name="MauSac" value="@Model.MauSac" class="form-control" />
+        </div>
+        <div class="mb-3 col-md-4">
+            <label>Kích cỡ</label>
+            <input type="text" name="KichCo" value="@Model.KichCo" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="d-block">Đối tượng</label>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" value="Nữ" @(Model.DoiTuong == "Nữ" ? "checked" : "") />
+            <label class="form-check-label">Nữ</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" value="Nam" @(Model.DoiTuong == "Nam" ? "checked" : "") />
+            <label class="form-check-label">Nam</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="DoiTuong" value="Unisex" @(Model.DoiTuong == "Unisex" ? "checked" : "") />
+            <label class="form-check-label">Unisex</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Hình ảnh hiện tại</label><br />
+        <img src="~/Content/Hinhanh/@Model.HinhAnh" style="width:60px;height:80px;object-fit:cover;" class="mb-2 rounded border" />
+        <input type="file" name="fileHinh" class="form-control-file" accept="image/*" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả ngắn</label>
+        <input type="text" name="MoTaNgan" value="@Model.MoTaNgan" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mô tả chi tiết</label>
+        <textarea name="MoTaChiTiet" rows="3" class="form-control">@Model.MoTaChiTiet</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Thông tin bổ sung</label>
+        <textarea name="ThongTinBoSung" rows="2" class="form-control">@Model.ThongTinBoSung</textarea>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="chkNoiBat" value="true" @(Model.NoiBat ? "checked" : "") />
+            <label class="form-check-label">Sản phẩm nổi bật</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="chkHienThi" value="true" @(Model.HienThi ? "checked" : "") />
+            <label class="form-check-label">Hiển thị trên web</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Cập nhật</button>
+    <a href="@Url.Action("QuanLySanPham", "Admin")" class="btn btn-secondary">Quay lại</a>
+</form>

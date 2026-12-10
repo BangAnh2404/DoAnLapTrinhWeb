@@ -1,0 +1,107 @@
+﻿@* ================= _LayoutAdmin.cshtml ================= *@
+@using DoAnLapTrinhWeb.Models
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Quản Trị Hệ Thống Thuê Đồ Cưới</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .admin-sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #212529;
+        }
+
+            .admin-sidebar .nav-link {
+                color: #adb5bd;
+                padding: 12px 18px;
+                border-bottom: 1px solid #2c3034;
+            }
+
+                .admin-sidebar .nav-link:hover,
+                .admin-sidebar .nav-link.active {
+                    color: #fff;
+                    background-color: #7b1e3b;
+                }
+
+        .admin-content {
+            padding: 24px;
+        }
+    </style>
+</head>
+<body>
+    @{
+        var admin = Session["kh"] as NguoiDung;
+    }
+
+    <nav class="navbar navbar-dark bg-dark sticky-top shadow-sm">
+        <a class="navbar-brand fw-bold" href="@Url.Action("Index", "Admin")">
+            QUẢN TRỊ BRIDAL STUDIO
+        </a>
+        <div class="d-flex align-items-center text-white">
+            <span class="me-3 small">
+                Xin chào, <strong>@(admin != null ? admin.HoTen : "Quản trị viên")</strong>
+            </span>
+            <a href="@Url.Action("Index", "KhachHang")" class="btn btn-sm btn-outline-light me-2">Xem trang khách</a>
+            <form action="@Url.Action("DangXuat", "KhachHang")" method="post" class="d-inline">
+    @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Đăng xuất</button></form>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-2 d-md-block admin-sidebar px-0">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Admin")">
+                            Tổng quan hệ thống
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("QuanLySanPham", "Admin")">
+                            Quản lý Sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("QuanLyLoai", "Admin")">
+                            Quản lý Loại sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("QuanLyDonHang", "Admin")">
+                            Quản lý Đơn thuê hàng
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("QuanLyKhuyenMai", "Admin")">
+                            Quản lý Khuyến mãi
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("ThongKeDoanhThu", "Admin")">
+                            Thống kê doanh thu
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="col-md-10 admin-content">
+                <div class="bg-white p-4 rounded shadow-sm">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

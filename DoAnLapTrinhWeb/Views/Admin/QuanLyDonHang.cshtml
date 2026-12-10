@@ -1,0 +1,66 @@
+﻿@* ~/Views/Admin/QuanLyDonHang.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model List<DonHang>
+@{
+    ViewBag.Title = "Quản lý đơn thuê hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    string[] dsTrangThai = { "Chờ xác nhận", "Đã xác nhận", "Đang cho thuê", "Đã trả", "Đã hủy" };
+}
+
+<h4 class="fw-bold mb-3">Quản lý &amp; Cập nhật đơn thuê hàng</h4>
+
+@if (TempData["LoiDon"] != null) { <div class="alert alert-danger">@TempData["LoiDon"]</div> }
+<div class="mb-3">
+    <a href="@Url.Action("QuanLyDonHang", "Admin", new { trangThai = "Tất cả" })" class="btn btn-sm btn-outline-dark">Tất cả</a>
+    @foreach (var tt in dsTrangThai)
+    {
+        <a href="@Url.Action("QuanLyDonHang", "Admin", new { trangThai = tt })" class="btn btn-sm btn-outline-primary">@tt</a>
+    }
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover small">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã</th>
+                <th>Người nhận</th>
+                <th>Ngày nhận - trả</th>
+                <th>Tiền thuê</th>
+                <th>Giảm</th>
+                <th>Cọc</th>
+                <th>Tổng TT</th>
+                <th>Cập nhật trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td>#@dh.Id</td>
+                    <td>
+                        <strong>@dh.TenNguoiNhan</strong><br />
+                        <span class="text-muted">@dh.SoDienThoai</span>
+                    </td>
+                    <td>@dh.NgayNhan.ToString("dd/MM/yyyy") - @dh.NgayTra.ToString("dd/MM/yyyy") (@dh.SoNgayThue ngày)</td>
+                    <td>@dh.TienThue.ToString("N0") đ</td>
+                    <td>-@dh.TienGiam.ToString("N0") đ</td>
+                    <td>@dh.TongCoc.ToString("N0") đ</td>
+                    <td class="fw-bold text-danger">@dh.TongThanhToan.ToString("N0") đ</td>
+                    <td>
+                        <form action="@Url.Action("CapNhatTrangThaiDonHang", "Admin")" method="post" class="d-flex flex-wrap align-items-center gap-2">
+    @Html.AntiForgeryToken()
+                            <input type="hidden" name="donHangId" value="@dh.Id" />
+                            <select name="trangThaiMoi" class="form-control form-control-sm me-1">
+                                @foreach (var tt in DoAnLapTrinhWeb.Controllers.AdminController.TrangThaiTiepTheo(dh.TrangThai))
+                                {
+                                    <option value="@tt" @(dh.TrangThai == tt ? "selected" : "")>@tt</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-success">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

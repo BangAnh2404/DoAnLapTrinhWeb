@@ -1,0 +1,75 @@
+﻿@* ~/Views/KhachHang/XemGioHang.cshtml *@
+@using DoAnLapTrinhWeb.Models
+@model GioHang
+@{
+    ViewBag.Title = "Giỏ thuê đồ cưới";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<h4 class="fw-bold mb-3" style="color:#7b1e3b;">Giỏ trang phục thuê</h4>
+
+@if (TempData["LoiGio"] != null) { <div class="alert alert-danger">@TempData["LoiGio"]</div> }
+
+@if (Model == null || Model.lst == null || Model.lst.Count == 0)
+{
+    <div class="alert alert-info">
+        Giỏ thuê hiện đang trống. <a href="@Url.Action("Index", "KhachHang")">Quay lại chọn đồ</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive bg-white shadow-sm rounded">
+        <table class="table table-bordered table-hover mb-0 small">
+            <thead class="table-light">
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Size</th>
+                    <th>Giá thuê/ngày</th>
+                    <th>Cọc</th>
+                    <th style="width:140px;">Số lượng</th>
+                    <th>Tiền thuê/ngày</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.lst)
+                {
+                    <tr>
+                        <td class="align-middle">
+                            <img src="~/Content/Hinhanh/@item.AnhBia" style="width:45px;height:60px;object-fit:cover;" class="me-2 rounded" />
+                            <strong>@item.TenSP</strong>
+                        </td>
+                        <td class="align-middle">@item.KichCo</td>
+                        <td class="align-middle">@item.GiaThue.ToString("N0") đ</td>
+                        <td class="align-middle">@item.TienCoc.ToString("N0") đ</td>
+                        <td class="align-middle">
+                            <form action="@Url.Action("CapNhatGioHang", "KhachHang")" method="post" class="d-flex flex-wrap align-items-center gap-2">
+    @Html.AntiForgeryToken()
+                                <input type="hidden" name="maSP" value="@item.MaSP" /><input type="hidden" name="kichCo" value="@item.KichCo" />
+                                <input type="number" name="soLuong" value="@item.SoLuong" min="0"
+                                       class="form-control form-control-sm me-1" style="width:60px;" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Sửa</button>
+                            </form>
+                        </td>
+                        <td class="align-middle text-danger fw-bold">@item.ThanhTienThue1Ngay.ToString("N0") đ</td>
+                        <td class="align-middle">
+                            <form action="@Url.Action("XoaKhoiGioHang", "KhachHang")" method="post" class="d-inline" onsubmit="return confirm('Xóa sản phẩm này khỏi giỏ?');">
+    @Html.AntiForgeryToken()
+        <input type="hidden" name="maSP" value="@item.MaSP" /><input type="hidden" name="kichCo" value="@item.KichCo" /><button type="submit" class="btn btn-sm btn-danger">Xóa</button></form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card card-body shadow-sm mt-3">
+        <p class="mb-1">Tổng số món: <strong>@Model.TongSLHang()</strong></p>
+        <p class="mb-1">Tổng tiền thuê / 1 ngày: <strong class="text-danger">@Model.TongTienThue1Ngay().ToString("N0") đ</strong></p>
+        <p class="mb-3">Tổng tiền cọc dự kiến: <strong>@Model.TongCoc().ToString("N0") đ</strong></p>
+        <div>
+            <a href="@Url.Action("Index", "KhachHang")" class="btn btn-outline-secondary me-2">Tiếp tục chọn đồ</a>
+            <a href="@Url.Action("DatHang", "KhachHang")" class="btn btn-danger">Tiến hành đặt thuê</a>
+        </div>
+    </div>
+}

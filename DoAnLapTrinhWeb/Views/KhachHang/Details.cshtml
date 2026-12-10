@@ -1,0 +1,108 @@
+﻿@using DoAnLapTrinhWeb.Models
+@model SanPham
+@{
+    ViewBag.Title = Model.TenSanPham;
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+    var spLienQuan = ViewBag.SPLienQuan as List<SanPham> ?? new List<SanPham>();
+    var dsSize = GioHang.DanhSachSize(Model);
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white border small py-2">
+        <li class="breadcrumb-item"><a href="@Url.Action("Index", "KhachHang")">Trang chủ</a></li>
+        <li class="breadcrumb-item active">@Model.TenSanPham</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm mb-4">
+    <div class="row g-0">
+        <div class="col-md-5 p-3 text-center">
+            <img src="~/Content/Hinhanh/@Model.HinhAnh" alt="@Model.TenSanPham"
+                 class="img-fluid rounded border" style="max-height: 360px; object-fit: cover;" />
+        </div>
+        <div class="col-md-7">
+            <div class="card-body">
+                <h4 class="fw-bold" style="color:#7b1e3b;">@Model.TenSanPham</h4>
+                <p class="text-muted small">Lượt xem: @Model.LuotXem | Số lượng còn: <strong>@Model.SoLuongTon</strong></p>
+
+                <div class="p-3 rounded mb-3" style="background-color:#fdf2f5;">
+                    <div class="h5 text-danger fw-bold mb-1">
+                        Giá thuê: @Model.GiaThue.ToString("N0") đ / ngày
+                    </div>
+                    <div class="small text-dark">
+                        Tiền đặt cọc: <strong>@Model.TienCoc.ToString("N0") đ</strong> (hoàn trả khi trả đồ nguyên vẹn)
+                    </div>
+                </div>
+
+                <ul class="list-unstyled small mb-3">
+                    <li><strong>Đối tượng:</strong> @Model.DoiTuong</li>
+                    <li><strong>Chất liệu:</strong> @Model.ChatLieu</li>
+                    <li><strong>Màu sắc:</strong> @Model.MauSac</li>
+                    <li><strong>Kích cỡ hỗ trợ:</strong> @Model.KichCo</li>
+                </ul>
+
+                <p class="small"><strong>Mô tả:</strong> @Model.MoTaChiTiet</p>
+
+                <form action="@Url.Action("ThemVaoGioHang", "KhachHang")" method="post" class="border-top pt-3 mt-3">
+    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ms" value="@Model.Id" />
+                    <div class="row g-2 align-items-end">
+                        <div class="col-sm-4 mb-2">
+                            <label class="small fw-bold">Kích cỡ</label>
+                            <select name="kichCo" class="form-control form-control-sm">
+                                @foreach (var sz in dsSize)
+                                {
+                                    <option value="@sz">@sz</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-sm-4 mb-2">
+                            <label class="small fw-bold">Số lượng</label>
+                            <input type="number" name="txtSL" value="1" min="1" max="@(Model.SoLuongTon > 0 ? Model.SoLuongTon : 1)"
+                                   class="form-control form-control-sm" required />
+                        </div>
+                        <div class="col-sm-4 mb-2">
+                            <button type="submit" @(Model.SoLuongTon <= 0 ? "disabled" : "") class="btn btn-danger btn-sm w-100 fw-bold">
+                                @(Model.SoLuongTon > 0 ? "Thêm vào giỏ thuê" : "Hết hàng")
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thông tin bổ sung -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">Thông tin bổ sung &amp; Chính sách thuê</div>
+    <div class="card-body small">
+        @(string.IsNullOrWhiteSpace(Model.ThongTinBoSung)
+            ? "Giao nhận tại cửa hàng hoặc giao tận nơi. Hỗ trợ thử đồ và chỉnh sửa cơ bản trước ngày cưới."
+            : Model.ThongTinBoSung)
+    </div>
+</div>
+
+<!-- Sản phẩm liên quan -->
+<h5 class="fw-bold mb-3" style="color:#7b1e3b;">Trang phục liên quan</h5>
+<div class="row">
+    @foreach (var item in spLienQuan)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 shadow-sm">
+                <a href="@Url.Action("Details", "KhachHang", new { id = item.Id })">
+                    <img src="~/Content/Hinhanh/@item.HinhAnh" alt="@item.TenSanPham"
+                         class="card-img-top" style="height:150px; object-fit:cover;" />
+                </a>
+                <div class="card-body p-2">
+                    <p class="small fw-bold mb-1">
+                        <a href="@Url.Action("Details", "KhachHang", new { id = item.Id })" class="text-dark text-decoration-none">
+                            @item.TenSanPham
+                        </a>
+                    </p>
+                    <p class="small text-danger fw-bold mb-0">@item.GiaThue.ToString("N0") đ/ngày</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

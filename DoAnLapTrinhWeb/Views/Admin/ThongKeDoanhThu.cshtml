@@ -1,0 +1,57 @@
+﻿@* ~/Views/Admin/ThongKeDoanhThu.cshtml *@
+@using DoAnLapTrinhWeb.Controllers
+@model List<DoanhThuThangVM>
+@{
+    ViewBag.Title = "Thống kê doanh thu";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    int namChon = ViewBag.NamChon ?? DateTime.Now.Year;
+    int? thangChon = ViewBag.ThangChon;
+}
+
+<p class="text-muted small">Chỉ tính đơn đã trả, theo tháng/năm đặt đơn; chưa xác minh thanh toán.</p>
+<h4 class="fw-bold mb-3">Thống kê doanh thu cho thuê</h4>
+
+<form action="@Url.Action("ThongKeDoanhThu", "Admin")" method="get" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <label class="me-2 small">Tháng:</label>
+    <select name="thang" class="form-control form-control-sm me-2">
+        <option value="">Cả năm</option>
+        @for (int t = 1; t <= 12; t++)
+        {
+            <option value="@t" @(thangChon == t ? "selected" : "")>Tháng @t</option>
+        }
+    </select>
+
+    <label class="me-2 small">Năm:</label>
+    <input type="number" name="nam" value="@namChon" class="form-control form-control-sm me-2" style="width:95px;" />
+
+    <button type="submit" class="btn btn-sm btn-primary">Lọc thống kê</button>
+</form>
+
+<div class="alert alert-success">
+    Tổng số đơn đã trả: <strong>@ViewBag.TongSoDonKy</strong> |
+    Tổng tiền thuê của đơn đã trả (sau giảm giá): <strong>@(((decimal)ViewBag.TongDoanhThuKy).ToString("N0")) đ</strong>
+</div>
+
+<table class="table table-bordered table-striped small">
+    <thead class="table-dark">
+        <tr>
+            <th>Tháng</th>
+            <th>Số đơn</th>
+            <th>Tổng tiền thuê</th>
+            <th>Tổng giảm giá</th>
+            <th>Tiền thuê sau giảm giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>Tháng @item.Thang / @namChon</td>
+                <td>@item.SoDon</td>
+                <td>@item.TongTienThue.ToString("N0") đ</td>
+                <td>-@item.TongTienGiam.ToString("N0") đ</td>
+                <td class="fw-bold text-danger">@item.DoanhThuThuc.ToString("N0") đ</td>
+            </tr>
+        }
+    </tbody>
+</table>
